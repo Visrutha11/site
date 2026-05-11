@@ -1,0 +1,272 @@
+/* ===== HERO BANNER STYLES ===== */
+
+.hero-banner {
+  position: relative;
+  width: 100%;
+  height: 70vh;
+  overflow: hidden;
+  background-color: var(--gray-100);
+}
+
+/* ===== SLIDES CONTAINER ===== */
+.slides-container {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.slide {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.8s ease-in-out;
+}
+
+.slide.active {
+  opacity: 1;
+  z-index: 1;
+}
+
+/* Overlay */
+.slide-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.1));
+}
+
+/* ===== SLIDE CONTENT ===== */
+.slide-content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  color: var(--white);
+  padding: 2rem;
+  max-width: 800px;
+}
+
+.content-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.slide-subtitle {
+  font-size: 1.1rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  font-weight: 500;
+  opacity: 0.95;
+}
+
+.slide-title {
+  font-family: var(--font-display);
+  font-size: 4rem;
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -1px;
+  margin: 0;
+}
+
+.slide-description {
+  font-size: 1.25rem;
+  font-weight: 300;
+  opacity: 0.9;
+  margin: 0;
+}
+
+.slide-cta {
+  align-self: center;
+  margin-top: 1rem;
+}
+
+/* ===== CONTROLS ===== */
+.slide-control {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 3;
+  width: 50px;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: rgba(255, 255, 255, 0.2);
+  border: none;
+  color: var(--white);
+  cursor: pointer;
+  transition: all var(--transition-base) var(--transition-function);
+  border-radius: var(--radius-base);
+  backdrop-filter: blur(10px);
+}
+
+.slide-control:hover {
+  background-color: rgba(255, 255, 255, 0.35);
+  transform: translateY(-50%) scale(1.1);
+}
+
+.slide-control.prev {
+  left: 2rem;
+}
+
+.slide-control.next {
+  right: 2rem;
+}
+
+/* ===== INDICATORS ===== */
+.slide-indicators {
+  position: absolute;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 3;
+  display: flex;
+  gap: 1rem;
+}
+
+.indicator {
+  width: 12px;
+  height: 12px;
+  border-radius: var(--radius-full);
+  border: 2px solid rgba(255, 255, 255, 0.5);
+  background-color: transparent;
+  cursor: pointer;
+  transition: all var(--transition-base) var(--transition-function);
+}
+
+.indicator:hover {
+  border-color: var(--white);
+  transform: scale(1.2);
+}
+
+.indicator.active {
+  background-color: var(--white);
+  border-color: var(--white);
+  width: 30px;
+  border-radius: var(--radius-full);
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 1024px) {
+  .hero-banner {
+    height: 60vh;
+  }
+
+  .slide-title {
+    font-size: 3rem;
+  }
+
+  .slide-subtitle {
+    font-size: 1rem;
+  }
+
+  .slide-description {
+    font-size: 1.1rem;
+  }
+
+  .slide-control {
+    width: 45px;
+    height: 45px;
+  }
+
+  .slide-control.prev {
+    left: 1rem;
+  }
+
+  .slide-control.next {
+    right: 1rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .hero-banner {
+    height: 50vh;
+  }
+
+  .slide-content {
+    padding: 1.5rem;
+  }
+
+  .slide-title {
+    font-size: 2rem;
+  }
+
+  .slide-subtitle {
+    font-size: 0.9rem;
+  }
+
+  .slide-description {
+    font-size: 1rem;
+  }
+
+  .slide-control {
+    width: 40px;
+    height: 40px;
+    opacity: 0.7;
+  }
+
+  .slide-control:hover {
+    opacity: 1;
+  }
+
+  .slide-indicators {
+    bottom: 1rem;
+    gap: 0.75rem;
+  }
+
+  .indicator {
+    width: 10px;
+    height: 10px;
+  }
+
+  .indicator.active {
+    width: 24px;
+  }
+}
+
+@media (max-width: 640px) {
+  .hero-banner {
+    height: 40vh;
+  }
+
+  .slide-content {
+    padding: 1rem;
+  }
+
+  .content-wrapper {
+    gap: 1rem;
+  }
+
+  .slide-title {
+    font-size: 1.5rem;
+  }
+
+  .slide-subtitle {
+    font-size: 0.8rem;
+  }
+
+  .slide-description {
+    font-size: 0.9rem;
+  }
+
+  .slide-cta {
+    padding: 0.75rem 1.5rem;
+    font-size: 0.9rem;
+  }
+
+  .slide-control {
+    width: 35px;
+    height: 35px;
+    font-size: 0.9rem;
+  }
+
+  .slide-control.prev {
+    left: 0.5rem;
+  }
+
+  .slide-control.next {
+    right: 0.5rem;
+  }
+}
